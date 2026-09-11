@@ -1,8 +1,8 @@
-# Praxis AI: Autonomous Enterprise Operations & SOP-Grounded Agent Platform
+# Toshiro AI: Autonomous Enterprise Operations & SOP-Grounded Agent Platform
 
 An enterprise-grade, local-first, multi-provider autonomous agent platform built in **Python 3.12+** using **`uv`**. 
 
-**Praxis AI** transforms static institutional knowledge—Standard Operating Procedures (SOPs), supply chain guidelines, infrastructure runbooks, and compliance policies—into an active, autonomous execution partner that non-technical domain operators can direct using natural language.
+**Toshiro AI** transforms static institutional knowledge—Standard Operating Procedures (SOPs), supply chain guidelines, infrastructure runbooks, and compliance policies—into an active, autonomous execution partner that non-technical domain operators can direct using natural language.
 
 ---
 
@@ -15,9 +15,9 @@ In modern enterprises, critical operational knowledge is siloed across hundreds 
 
 **The Problem**: Non-technical domain operators (supply chain managers, operations specialists, compliance auditors) spend countless hours manually cross-referencing documents, running repetitive calculations in spreadsheets, and waiting on engineering teams to write custom scripts.
 
-**The Solution with Praxis AI**:
+**The Solution with Toshiro AI**:
 1. **Ingest Institutional Memory**: Ingest all company SOPs, runbooks, and architecture specs into a local-first **Hybrid RAG vector store (LanceDB + BM25 + FastEmbed ONNX)**.
-2. **Autonomous Natural Language Execution**: Non-technical operators ask questions or assign tasks in plain English. Praxis AI autonomously retrieves relevant SOP rules, plans multi-step actions using a **ReAct loop**, performs mathematical calculations, executes sandboxed diagnostic scripts, and validates output.
+2. **Autonomous Natural Language Execution**: Non-technical operators ask questions or assign tasks in plain English. Toshiro AI autonomously retrieves relevant SOP rules, plans multi-step actions using a **ReAct loop**, performs mathematical calculations, executes sandboxed diagnostic scripts, and validates output.
 3. **Zero-Trust Safety & Governance**: Operates under strict **3-tier security guardrails** (`STRICT`, `ACCEPT_READ_ONLY`, `AUTONOMOUS`), ensuring destructive commands require explicit human confirmation.
 
 ---
@@ -29,28 +29,28 @@ In modern enterprises, critical operational knowledge is siloed across hundreds 
 > 
 > **User Prompt**:
 > ```text
-> praxis run "Review SOP-SC-2026 in our knowledge base, analyze warehouse_inventory.csv, calculate dynamic safety stock for all Tier-1 hubs, and flag any hubs currently under 15 days of buffer."
+> Toshiro run "Review SOP-SC-2026 in our knowledge base, analyze warehouse_inventory.csv, calculate dynamic safety stock for all Tier-1 hubs, and flag any hubs currently under 15 days of buffer."
 > ```
-> **Praxis AI Action**: Queries RAG for `SOP-SC-2026` formulas $\rightarrow$ Executes Python calculation sandbox $\rightarrow$ Produces verified summary table with zero manual calculation errors.
+> **Toshiro AI Action**: Queries RAG for `SOP-SC-2026` formulas $\rightarrow$ Executes Python calculation sandbox $\rightarrow$ Produces verified summary table with zero manual calculation errors.
 
 ### 2. Infrastructure & Compliance Audit
 > **Scenario**: An IT compliance analyst needs to verify that staging infrastructure conforms to organizational cybersecurity SOPs before an external audit.
 > 
 > **User Prompt**:
 > ```text
-> praxis run "Check our staging infrastructure configs against Section 4 of our Security SOP. Flag any unencrypted storage buckets or overly permissive IAM policies."
+> Toshiro run "Check our staging infrastructure configs against Section 4 of our Security SOP. Flag any unencrypted storage buckets or overly permissive IAM policies."
 > ```
-> **Praxis AI Action**: Retrieves security policy criteria via Hybrid RAG $\rightarrow$ Inspects Terraform / YAML configurations via read-only tools $\rightarrow$ Generates an audit discrepancy report.
+> **Toshiro AI Action**: Retrieves security policy criteria via Hybrid RAG $\rightarrow$ Inspects Terraform / YAML configurations via read-only tools $\rightarrow$ Generates an audit discrepancy report.
 
 ### 3. SRE Incident Triage & Runbook Execution
 > **Scenario**: An on-call support specialist responds to high database latency alerts without deep database engineering experience.
 > 
 > **Interactive Session**:
 > ```text
-> praxis start
+> Toshiro start
 > > "We are seeing elevated p99 database latency on the checkout service. Follow our DB-Triage-Runbook to check connection pools and slow queries."
 > ```
-> **Praxis AI Action**: Retrieves runbook diagnostic steps $\rightarrow$ Safely runs read-only queries with user confirmation $\rightarrow$ Identifies blocking transactions and suggests standard recovery action.
+> **Toshiro AI Action**: Retrieves runbook diagnostic steps $\rightarrow$ Safely runs read-only queries with user confirmation $\rightarrow$ Identifies blocking transactions and suggests standard recovery action.
 
 ---
 
@@ -110,26 +110,26 @@ Index internal Standard Operating Procedures, runbooks, architecture manifests, 
 
 ```bash
 # Ingest supply chain SOPs
-uv run praxis rag-ingest ./docs/sops --collection enterprise-sops
+uv run Toshiro rag-ingest ./docs/sops --collection enterprise-sops
 
 # Ingest infrastructure runbooks
-uv run praxis rag-ingest ./infra --collection enterprise-infra
+uv run Toshiro rag-ingest ./infra --collection enterprise-infra
 ```
 
 ### 4. Start Interactive REPL
 ```bash
-uv run praxis start
+uv run Toshiro start
 
 # Or with a specific model:
-uv run praxis start --model claude-3-7-sonnet
-uv run praxis start --model gpt-4o
-uv run praxis start --model gemini-flash
-uv run praxis start --model ollama/deepseek-r1:14b
+uv run Toshiro start --model claude-3-7-sonnet
+uv run Toshiro start --model gpt-4o
+uv run Toshiro start --model gemini-flash
+uv run Toshiro start --model ollama/deepseek-r1:14b
 ```
 
 ### 5. Non-Interactive Single Task Run
 ```bash
-uv run praxis run "Review our supply chain SOP and calculate reorder quantities for Q3"
+uv run Toshiro run "Review our supply chain SOP and calculate reorder quantities for Q3"
 ```
 
 ---
@@ -163,10 +163,10 @@ uv run pytest
 ## Architecture Overview
 
 ```
-praxis-ai/
-├── pyproject.toml                    # UV project configuration & scripts (praxis, praxis-ai)
+Toshiro-ai/
+├── pyproject.toml                    # UV project configuration & scripts (Toshiro, Toshiro-ai)
 ├── src/
-│   └── praxis_ai/
+│   └── Toshiro_ai/
 │       ├── cli/                      # Presentation layer (Typer + Rich + Prompt-Toolkit)
 │       │   ├── cli.py                # Command entrypoint
 │       │   ├── repl.py               # Interactive REPL session
